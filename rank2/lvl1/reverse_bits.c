@@ -1,15 +1,18 @@
+#include <stdio.h>
 unsigned char	reverse_bits(unsigned char octet)
 {
-	int	i;
+	unsigned char	res;
+	int				i;
 
-	unsigned char	bit;
 	i = 8;
+	res = 0;
 	while (i > 0)
 	{
-		bit = bit | (octet & 1);
+		res = res | (octet & 1);
 		octet = octet >> 1;
-		bit = bit << 1;
+		if (i > 1)
+			res = res << 1;
 		i--;
 	}
-	return (bit);
+	return (res);
 }
