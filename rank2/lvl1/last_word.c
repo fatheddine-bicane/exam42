@@ -11,7 +11,7 @@ int main(int argc, char **argv)
 	{
 		while (argv[1][i])
 		{
-			if ((argv[1][i] == 32 || argv[1][i] == 9) && argv[1][i + 1] >= 33 && argv[1][i + 1] <= 126)
+			if ((argv[1][i] == 32 || argv[1][i] == '\t') && argv[1][i + 1] >= 33 && argv[1][i + 1] <= 126)
 				j = i + 1;
 			i++;
 		}
