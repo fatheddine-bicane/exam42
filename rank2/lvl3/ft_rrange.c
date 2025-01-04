@@ -8,10 +8,12 @@ int	*ft_rrange(int start, int end)
 	len = end - start;
 	if (len < 0)
 		len *= -1;
-	arr = (int *)malloc(sizeof(int) * (len + 1));
+	len++;
+	i = 0;
+	arr = (int *)malloc(sizeof(int) * (len));
 	if (end < start)
 	{
-		while (i < len + 1)
+		while (i < len)
 		{
 			arr[i] = end;
 			end++;
@@ -20,7 +22,7 @@ int	*ft_rrange(int start, int end)
 	}
 	else
 	{
-		while (i < len + 1)
+		while (i < len)
 		{
 			arr[i] = end;
 			end--;
