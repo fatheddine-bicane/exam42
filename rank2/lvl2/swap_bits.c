@@ -1,4 +1,5 @@
 #include <stdio.h>
+
 unsigned char	swap_bits(unsigned char octet)
 {
 	unsigned char	octet_cp;
