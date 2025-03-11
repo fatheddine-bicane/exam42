@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <fcntl.h>
 
-#define BUFFER_SIZE 10
+#define BUFFER_SIZE 100
 
 int	ft_strlen(char *str)
 {
@@ -76,37 +76,35 @@ char	*ft_strchr(char *str)
 char *get_next_line(int fd)
 {
 	static char *container;
-	char *line = NULL;
+	char *line;
 	int	b_read;
-	char *buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	char	*buffer;
 
 	if (!container)
 		container = ft_strdup("");
-	/*printf("%s", container);*/
-	/*if (b_read < 0)*/
-	/*	return (free(container), container = NULL);*/
-	char *tmp;
+
+	buffer = malloc(BUFFER_SIZE + 1);
 	if (!ft_strchr(container))
 	{
-		b_read = 1;
-		while (b_read > 0)
+		/*printf("1");*/
+		while ((b_read = read(fd, buffer, BUFFER_SIZE)))
 		{
-			b_read = read(fd, buffer, BUFFER_SIZE);
-			tmp = ft_strjoin(container, buffer);
-			free(container);
-			container = tmp;
-			if (ft_strchr(buffer))
-				break;
+			buffer[b_read] = 0;
+			container = ft_strjoin(container, buffer);
+			if (ft_strchr(container))
+				break ;
 		}
 		if (b_read == 0 && (!container || !*container))
-			return (free(buffer), container = NULL);
+			return (free(container), NULL);
 	}
+	char	*tmp = ft_strdup(ft_strchr(container) + 1);
+	/*printf("this is tmp;\n%s----------------\n\n\n", tmp);*/
 	int	i = 0;
 	while (container[i] && container[i] != '\n')
 		i++;
 	if (container[i] == '\n')
 		i++;
-	line = malloc(i + 1);
+	line = malloc(i);
 	i = 0;
 	while (container[i] && container[i] != '\n')
 	{
@@ -114,102 +112,24 @@ char *get_next_line(int fd)
 		i++;
 	}
 	if (container[i] == '\n')
-	{
-		line[i] = '\n';
-		i++;
-	}
+		line[i++] = '\n';
 	line[i] = 0;
-
-	printf("----------%s\n",(container));
-	printf("%s", ft_strchr(container));
-	tmp = ft_strdup(ft_strchr(container));
-	free(container);
+	free (container);
 	container = tmp;
-	return (ft_strdup(line));
+	/*printf("this is cont;\n%s----------------\n\n\n", container);*/
+	return (line);
 }
 
-#include <string.h>
-
-int main()
+int	main()
 {
-	int		fd;
-	/*char	*next_line;*/
-	int		count;
-	char *buffer = malloc(BUFFER_SIZE + 1);
-	/*count = 1;*/
-	fd = open("file.txt", O_RDONLY);
-	count = read(fd, buffer, BUFFER_SIZE);
-	buffer[count] = 0;
-	char *tmp = ft_strdup(buffer);
-	printf("%s", tmp);
+	int	fd = open("file.txt", O_RDONLY);
+	char *str = get_next_line(fd);
+	printf("%s", str);
+	str = get_next_line(fd);
+	printf("%s", str);
+	str = get_next_line(fd);
+	printf("%s", str);
+	str = get_next_line(fd);
+	printf("%s", str);
 
-
-
-	/* ------------------------------------------------------------------- */
-	/* uncoment this to test with a loop                                   */
-	/* ------------------------------------------------------------------- */
-	/*while (1)*/
-	/*{*/
-		/*next_line = get_next_line(fd);*/
-		/*if (!next_line)*/
-		/*	break ;*/
-		/*printf("line[%d]=>%s",count++, next_line);*/
-		/*free(next_line);*/
-		/*		next_line = get_next_line(fd);*/
-		/*if (!next_line)*/
-		/*	break ;*/
-		/*printf("line[%d]=>%s",count++, next_line);*/
-		/*free(next_line);*/
-
-	/*}*/
-
-
-
-
-
-	/* ------------------------------------------------------------------- */
-	/* uncoment this to test the function call manually, also cal it more  */
-	/* than the number of new lines in your file to test leaks             */
-	/* use a program that test leaks ( such as valgrind)                   */
-	/* ------------------------------------------------------------------- */
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-	// next_line = get_next_line(fd);
-	// printf("line[%d]=>%s",count, next_line);
-	// count++;
-	// free(next_line);
-
-
-	/*close(fd);*/
-	/*printf("\nend of file is reched");*/
 }
