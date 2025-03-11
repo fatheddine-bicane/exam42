@@ -12,6 +12,11 @@ int ft_putstr(char *str)
 {
     int i = 0;
 
+	if (!str)
+	{
+		write(1, "(null)", 6);
+		return (6);
+	}
     while (str[i])
     {
         write(1, &str[i], 1);
@@ -23,7 +28,7 @@ int ft_putstr(char *str)
 int ft_putnbr(int nb)
 {
     long nbr = nb;
-    static int count = 0;
+    int count = 0;
 
     if (nbr < 0)
     {
@@ -31,20 +36,20 @@ int ft_putnbr(int nb)
         count += ft_putchar('-');
     }
     if (nbr > 9)
-        ft_putnbr(nbr / 10);
+        count += ft_putnbr(nbr / 10);
     count += ft_putchar(nbr % 10 + 48);
     return (count);
 }
 
 int ft_puthexa(unsigned int nbr)
 {
-    char    *base = "0123456789qbcdef";
-    static int count = 0;
+    char    *base = "0123456789abcdef";
+    int count = 0;
 
     if (nbr == 0)
         return (ft_putchar('0'));
     if (nbr >= 16)
-        ft_puthexa(nbr / 16);
+        count += ft_puthexa(nbr / 16);
     count += ft_putchar(base[nbr % 16]);
     return (count);
 }

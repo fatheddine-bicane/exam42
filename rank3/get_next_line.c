@@ -3,7 +3,9 @@
 #include <stdio.h>
 #include <fcntl.h>
 
+#ifndef BUFFER_SIZE
 #define BUFFER_SIZE 100
+#endif
 
 int	ft_strlen(char *str)
 {
@@ -80,31 +82,48 @@ char *get_next_line(int fd)
 	int	b_read;
 	char	*buffer;
 
+	if (fd < 0 || BUFFER_SIZE < 1)
+		return(NULL);
+
 	if (!container)
 		container = ft_strdup("");
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!ft_strchr(container))
 	{
-		/*printf("1");*/
-		while ((b_read = read(fd, buffer, BUFFER_SIZE)))
+		b_read = 1;
+		while (b_read > 0)
 		{
+			b_read = read(fd, buffer, BUFFER_SIZE);
+			if (b_read == -1)
+				return (free(buffer), free(container), NULL);
 			buffer[b_read] = 0;
-			container = ft_strjoin(container, buffer);
+			char *tmp2 = ft_strjoin(container, buffer);
+			free(container);
+			if (!tmp2)
+				return (free(buffer), NULL);
+			container = tmp2;
 			if (ft_strchr(container))
 				break ;
 		}
+		free(buffer);
 		if (b_read == 0 && (!container || !*container))
 			return (free(container), NULL);
 	}
-	char	*tmp = ft_strdup(ft_strchr(container) + 1);
-	/*printf("this is tmp;\n%s----------------\n\n\n", tmp);*/
+	char *newline_ptr = ft_strchr(container);
+	char *tmp;
+
+	if (newline_ptr) {
+		tmp = ft_strdup(newline_ptr + 1);
+	} else {
+		tmp = ft_strdup("");
+	}
 	int	i = 0;
 	while (container[i] && container[i] != '\n')
 		i++;
 	if (container[i] == '\n')
 		i++;
-	line = malloc(i);
+	line = malloc(i + 1);
 	i = 0;
 	while (container[i] && container[i] != '\n')
 	{
@@ -116,7 +135,6 @@ char *get_next_line(int fd)
 	line[i] = 0;
 	free (container);
 	container = tmp;
-	/*printf("this is cont;\n%s----------------\n\n\n", container);*/
 	return (line);
 }
 
